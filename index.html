@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NVIDIA - Informe Estratégico Expandido</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="nav-brand">NVIDIA <span>DOSSIER</span></a>
+            <ul class="nav-links">
+                <li><a href="#summary">Resumen</a></li>
+                <li><a href="#business">Modelo & Organización</a></li>
+                <li><a href="#financials">Financiero</a></li>
+                <li><a href="#environment">PESTEL & DAFO</a></li>
+                <li><a href="#bcg">M. BCG</a></li>
+                <li><a href="#marketing">Marketing</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 1. Portada -->
+    <section class="hero page">
+        <div class="container">
+            <span class="hero-subtitle">Análisis Estratégico Integral</span>
+            <h1>NVIDIA: La infraestructura de la economía digital basada en IA</h1>
+            <p>Un desglose riguroso del modelo de negocio fundacional, el meteórico ascenso financiero, y los desafíos geoestratégicos y regulatorios que dibujan el horizonte a medio plazo de NVIDIA Corporation (NVDA), bajo el liderazgo de Jensen Huang.</p>
+            
+            <div class="hero-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Fecha del Dossier</span>
+                    <span class="meta-value">Actualización 2026</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Sector Industrial</span>
+                    <span class="meta-value">Semiconductores & IA Computacional</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Metodología</span>
+                    <span class="meta-value">Análisis Híbrido + IA (Consultoría)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Executive Summary -->
+    <section id="summary" class="page">
+        <div class="container">
+            <h2>Resumen Ejecutivo</h2>
+            <p>Este informe detalla la transición de NVIDIA (Santa Clara, California) desde su modelo inicial en gráficos para videojuegos a un agente monopolístico temporal en Inteligencia Artificial y computación en la nube.</p>
+
+            <div class="exec-summary-box">
+                <div class="insight-block">
+                    <h4>1. Transición Estructural hacia la Escalabilidad (Data Center)</h4>
+                    <p>En apenas 36 meses, NVIDIA ha abandonado su dependencia cíclica ligada al mercado de las GPU de consumo. Impulsado por el auge de modelos masivos como ChatGPT, el segmento "Data Center" aglutina hoy cerca del 90% de sus ingresos, forjando un crecimiento estructural amparado por las colosales inversiones de los hyperscalers.</p>
+                </div>
+                
+                <div class="insight-block">
+                    <h4>2. Foso Económico (Moat): Más allá del Silicio (CUDA)</h4>
+                    <p>El dominio de NVIDIA no proviene sólo de superar a Intel o AMD en densidad de transistores, sino de su ecosistema de software propietario: CUDA. Esta plataforma agnóstica para desarrolladores crea un coste de cambio y una barrera de salida inmensa, cristalizando el liderazgo en hardware en un auténtico estándar de la industria.</p>
+                </div>
+
+                <div class="insight-block">
+                    <h4>3. Un PER elevado y Márgenes de Software en Hardware</h4>
+                    <p>Alcanzar un margen bruto superior al 70% vendiendo hardware físico es anómalo, un síntoma clásico del poder absoluto de fijación de precios motivado por la de escasez global de microchips optimizados para IA. Este panorama ha disparado la capitalización hacia los $3.3 Trillones, inflando el PER, lo materializa las gigantescas expectativas a futuro cotizadas hoy por el mercado.</p>
+                </div>
+
+                <div class="insight-block">
+                    <h4>4. Talón de Aquiles: Dependencia Fabless y Riesgo Geopolítico</h4>
+                    <p>NVIDIA opera con un CapEx excepcionalmente bajo, porque NO FABRICA SUS CHIPS, los diseña. Esta genialidad operativa presenta un riesgo catastrófico: el 100% de la producción avanzada recae en la subcontrata taiwanesa TSMC. Cualquier incursión sobre Taiwán supondría un colapso en la cadena de suministro global, agravado por las restricciones de exportación lideradas por el Departamento de Comercio estadounidense frente a China.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Modelo de Negocio y Estructura Organizativa -->
+    <section id="business" class="page">
+        <div class="container">
+            <h2>Modelo de Negocio, Producción y Organización</h2>
+            <p>La estrategia corporativa de NVIDIA es una obra maestra de especialización vertical donde las actividades intensivas en capital (Fábricas / Fabs) se desplazan para focalizarse íntegramente en R&D y Software.</p>
+
+            <h3>Cadena de Valor y Modelo Fabless</h3>
+            <div class="value-chain" style="margin-bottom: 40px;">
+                <div class="vc-step">
+                    <div class="vc-icon">📐</div>
+                    <h4>Diseño Computacional</h4>
+                    <p>Inversión masiva en I+D (Arquitecturas Blackwell, Hopper).</p>
+                </div>
+                <div class="vc-arrow">→</div>
+                
+                <div class="vc-step">
+                    <div class="vc-icon">🏭</div>
+                    <h4>Fabricación (TSMC)</h4>
+                    <p>Enfoque <em>Fabless</em>. Externalizando la fundición a nodos de 3nm en Taiwán.</p>
+                </div>
+                <div class="vc-arrow">→</div>
+                
+                <div class="vc-step">
+                    <div class="vc-icon">💻</div>
+                    <h4>Plataformas (CUDA)</h4>
+                    <p>Optimización nativa que atrapa al desarrollador en su arquitectura.</p>
+                </div>
+                <div class="vc-arrow">→</div>
+                
+                <div class="vc-step">
+                    <div class="vc-icon">☁️</div>
+                    <h4>Comercialización Final</h4>
+                    <p>Amazon, Google, Microsoft Azure, Meta, y Servidores Enterprise.</p>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <h3>Líneas de Negocio Clave</h3>
+                    <ul class="bullet-list">
+                        <li><strong>Data Center (~88% Rev):</strong> El eje neurálgico actual. Sistemas completos como la generación de chips H200 o Blackwell orientados a IA Generativa y simulaciones científicas inmensas.</li>
+                        <li><strong>Gaming (~9% Rev):</strong> GPUs GeForce para PC/Consolas. Modelo histórico de NVIDIA de crecimiento vegetativo constante.</li>
+                        <li><strong>Professional Visualization:</strong> Soluciones para gemelos digitales y renderizado extremo bajo Omniverse.</li>
+                        <li><strong>Automotive:</strong> Plataforma NVIDIA DRIVE, diseñando los "cerebros" para coches 100% autónomos, la gran apuesta al medio-largo plazo de la empresa.</li>
+                    </ul>
+                </div>
+                <div class="exec-summary-box" style="border-left: 4px solid #1C1C1C; background: #F1F5F9; border-radius: 8px;">
+                    <h4>Estructura Organizativa Matricial</h4>
+                    <p>NVIDIA implementa un diseño matricial liderado magistralmente por Jensen Huang (CEO). El formato de la organización cruza las Divisiones de Negocios (Gaming, Data Center) con Funciones Ejecutivas Corporativas (I+D, Ventas Globales, Marketing). Esta topología favorece notablemente la colaboración interdisciplinar, agilizando el paso del I+D del equipo técnico a los procesos de comercialización sin silos divisionales rígidos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Análisis Financiero Extendido -->
+    <section id="financials" class="page">
+        <div class="container">
+            <h2>Estados Financieros y Estructura de Costes (CapEx vs OpEx)</h2>
+            <p>La lectura de los balances de NVIDIA revela la eficiencia sin precedentes del modelo *Fabless* para rentabilizar el liderazgo absoluto en un mercado de explosión tecnológica sin sufrir la sangría de CAPEX que sufre, por ejemplo, TSMC o Intel para levantar sus fábricas de obleas.</p>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Métrica Fiscal</th>
+                        <th>FY 2023</th>
+                        <th>FY 2024</th>
+                        <th>FY 2025 (Run-Rate / LTM Est)</th>
+                        <th>Variación (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ingresos (Facturación Total)</td>
+                        <td>$26.9B</td>
+                        <td>$60.9B</td>
+                        <td>$130.5B</td>
+                        <td style="color: var(--nvidia-green); font-weight: bold;">+114%</td>
+                    </tr>
+                    <tr>
+                        <td>Margen Bruto (%)</td>
+                        <td>~56.9%</td>
+                        <td>~72.7%</td>
+                        <td>~75.0%</td>
+                        <td style="color: var(--nvidia-green); font-weight: bold;">Creciente</td>
+                    </tr>
+                    <tr>
+                        <td>Beneficio Neto</td>
+                        <td>$4.3B</td>
+                        <td>$29.7B</td>
+                        <td>$72.9B</td>
+                        <td style="color: var(--nvidia-green); font-weight: bold;">+145%</td>
+                    </tr>
+                    <tr>
+                        <td>Beneficio por acción (EPS Diluido)</td>
+                        <td>$0.17</td>
+                        <td>$1.19</td>
+                        <td>$2.95</td>
+                        <td style="color: var(--nvidia-green); font-weight: bold;">Récord</td>
+                    </tr>
+                    <tr>
+                        <td>Múltiplo de Mercado (PER)*</td>
+                        <td>~85x</td>
+                        <td>~65x</td>
+                        <td>~35x - 50x</td>
+                        <td style="color: #64748B;">Compresión Positiva</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="font-size: 0.8rem; color: #64748B; margin-top: -15px; margin-bottom: 30px;">* El ratio PER varía drásticamente dependiendo de la revalorización de las acciones a corto plazo; no obstante, el altísimo crecimiento de beneficios ha permitido que, a pesar de multiplicar la acción por 10, el PER Forward se normalice a niveles de empresas tecnológicas sanas (~35x).</p>
+
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <h3>Evolución de Ingresos y Net Profit</h3>
+                    <div class="chart-container">
+                        <canvas id="comboChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>OpEx Core: La supremacía de I+D</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 15px;">A falta de fábricas, los "Operating Expenses" pivotan hacia I+D agresiva (frente al clásico e hipertrofiado SG&A y administrativo de otras compañías) lo que blinda su dominio técnico a 2 o 3 años vista por encima de AMD e Intel.</p>
+                    <div class="chart-container" style="height: 200px;">
+                        <canvas id="opexChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="kpi-row" style="margin-top: 30px;">
+                <div class="kpi-card highlight">
+                    <div class="kpi-label">Estrategia de Capital (CapEx)</div>
+                    <div class="kpi-value text-green">Asset-Light</div>
+                    <p style="color: #94A3B8; font-size: 0.85rem; margin-top: 5px;">Al no destinar miles de millones anuales a *Fabs*, maximizan el rendimiento del capital invertido frente al modelo tradicional integrado de semiconductores.</p>
+                </div>
+                <div class="kpi-card highlight" style="background: #111827;">
+                    <div class="kpi-label">Market Capitalization</div>
+                    <div class="kpi-value">> $3.0 Trillion</div>
+                    <p style="color: #94A3B8; font-size: 0.85rem; margin-top: 5px;">Superando la valuación de Google o Amazon, convirtiéndose brevemente e intermitentemente en la compañía pública más valiosa del planeta bursátil puro.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PESTEL & 6. DAFO Extendidos -->
+    <section id="environment" class="page">
+        <div class="container">
+            <h2>Posición Estratégica en el Entorno Global (PESTEL & DAFO)</h2>
+            <p>La inercia que catapulta a NVIDIA se sustenta en macro-tendencias demográficas (digitalización, software automation), pero encuentra fuertes choques a nivel gubernamental.</p>
+            
+            <table class="analysis-table" style="margin-bottom: 50px;">
+                <tr>
+                    <td><span class="badge badge-risk">Factor Político</span> Tensión EE.UU. - China & TSMC</td>
+                    <td>La Casa Blanca bloquea sistemáticamente con licencias del Dept. de Comercio la exportación de chips ultra-novedosos a empresas vinculadas directa o indirectamente al gobierno chino, restando potencialmente miles de millones del mercado total de NVIDIA. Sumado al reclamo incesante territorial sobre Taiwán.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-risk">Factor Legal</span> CHIPS Act y Entorno Regulatorio</td>
+                    <td>Músculo de la “CHIPS and Science Act”, inyección millonaria de la administración norteamericana para resucitar a Intel y subvencionar fabs en territorio de EE.UU. en un esfuerzo por desestabilizar la dependencia global de TSMC/Asia y, de paso, amenazar monopolios funcionales si se abre un escrutinio antimonopolio sobre CUDA.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-opportunity">Factor Económico & Tecnológico</span></td>
+                    <td>Expansión gigantesca del gasto corporativo IT, impulsado por Big Tech (*Hyperscalers*, ej. los $100B al año invertidos en servidores por Microsoft/Google/Meta) frente al miedo corporativo a quedarse obsoleto si no se adopta la IA internamente o cara al usuario final.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-opportunity">Factor Ecológico / ESG</span></td>
+                    <td>Entrenamiento de IA Generativa es intensivo en carbono. NVIDIA vende precisamente la métrica de que un centro de datos acelerado energéticamente es más eficiente completando una tarea de IA que gastando miles de vatios en CPUs convencionales durante días. Factor clave de Marketing ESG frente al activismo climático.</td>
+                </tr>
+            </table>
+
+            <h3>Análisis DAFO Dinámico</h3>
+            <div class="grid-2">
+                <div class="bcg-card" style="border-top: 4px solid var(--nvidia-green);">
+                    <h4>Fortalezas Centrales</h4>
+                    <ul class="bullet-list">
+                        <li>Liderazgo en GPU / TPUs para aceleración en IA superior a su competidor directo (AMD).</li>
+                        <li><strong>CUDA:</strong> Foso económico brutal de dependencia del desarrollador de IA open/closed-source en hardware NVIDIA.</li>
+                        <li>Márgenes de rentabilidad inmensos que autofinancian su propia R&D y adquisiciones.</li>
+                        <li>Gestión empresarial de Jensen Huang (una figura visionaria).</li>
+                    </ul>
+                </div>
+                <div class="bcg-card" style="border-top: 4px solid #DC2626;">
+                    <h4>Debilidades Subyacentes</h4>
+                    <ul class="bullet-list">
+                        <li>Ausencia de fabricación propietaria, dependiendo casi unánimemente de TSMC, un cuello de botella logístico a merced de fuerzas exógenas.</li>
+                        <li>Una exposición enorme a que todo su crecimiento dependa en una sola de sus verticales (*Data Center*). Si ese gasto corporativo decae (círculo capex-tech-bubble), la acción sufrirá.</li>
+                        <li>Elevada concentración de clientes (4 empresas suponen gran parte de ingresos).</li>
+                    </ul>
+                </div>
+                <div class="bcg-card" style="border-top: 4px solid #F59E0B;">
+                    <h4>Oportunidades de Expansión</h4>
+                    <ul class="bullet-list">
+                        <li>Integración de su procesado a la automoción: ADAS y *Self-Driving* (Conducción Autónoma), proyectando otra nueva revolución económica como *Robotaxis*.</li>
+                        <li>Desarrollo de nuevas arquitecturas híbridas (CPU tipo *Grace* unidas a GPUs tipo *Blackwell*), compitiendo ya frontalmente en territorio histórico de Intel y ARM.</li>
+                        <li>Democratización del *"Cloud AI"* para cada Startup naciente de AIaaS.</li>
+                    </ul>
+                </div>
+                <div class="bcg-card" style="border-top: 4px solid #64748B;">
+                    <h4>Amenazas Emergentes</h4>
+                    <ul class="bullet-list">
+                        <li>Fuerte impulso del "Custom Silicon". Hiperescaladores y competidores como AWS, Google (TPU), OpenAI buscando su propia independencia técnica y fabricando chips ad-hoc.</li>
+                        <li>Proliferación bélica China-Taiwán bloqueando puertos y *fabs* asiáticas.</li>
+                        <li>Desaceleración severa del consumo y recesión de mercado (enfriamiento).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Matriz BCG -->
+    <section id="bcg" class="page">
+        <div class="container">
+            <h2>Matriz BCG: Balanceo de la Cartera de Productos</h2>
+            <p>La Matriz del *Boston Consulting Group* arroja luz sobre cómo fluye la caja de rentabilidad dentro del corporativo, revelando una empresa que ha mudado piel drásticamente. Lo que antes era su estrella nuclear rutilante (Gaming en la era COVID) ahora sirve de muro de contención estabilizador y caja excedentaria frente a la apisonadora de servidor.</p>
+            
+            <div class="bcg-grid">
+                <div class="bcg-card bcg-star">
+                    <div class="bcg-icon">⭐</div>
+                    <h4>Estrella ("Star"): Data Center & IA</h3>
+                    <p>Posicionamiento indiscutible para retener un apabullante market share (>80% del segmento High Performance de GPU Server). Crecimiento agresivo apalancando ingresos en múltiples semestres exponenciales al ser la base de hardware tras arquitecturas Large Language Models populares como GPT4o, Claude o Gemini.</p>
+                </div>
+                <div class="bcg-card bcg-cow">
+                    <div class="bcg-icon">🐄</div>
+                    <h4>Vaca Lechera ("Cash Cow"): Gaming / RTX Series</h3>
+                    <p>Dominantes con las series GeForce RTX. Mercado altamente penetrista de PC gaming y ensambladores pero caracterizado ya por ciclos lentos y maduros atados a la reposición del jugador (upgrade cycles), inyectando "cash in" constante sin la presión salvaje de inversiones experimentales en Data Center.</p>
+                </div>
+                <div class="bcg-card bcg-question">
+                    <div class="bcg-icon">❓</div>
+                    <h4>Interrogante ("Question Mark"): NVIDIA Automotive</h3>
+                    <p>Crecimiento estipulado a futuro espectacular (conduciión nivel 5, sensores, LiDAR, Infotainment integrados), pero donde múltiples agentes intervienen (Tesla FSD chip custom, Mobileye/Intel, Qualcomm) disputando la hegemonía y con una cuota actual de rentabilidad marginal dentro de un gran pastel a futuro.</p>
+                </div>
+                <div class="bcg-card bcg-dog">
+                    <div class="bcg-icon">🐕</div>
+                    <h4>Perro ("Dog"): Professional Visualization</h3>
+                    <p>Históricamente la serie Quadro para CAD o renderizado, estancado en un crecimiento menor y cuota de mercado madura. Útil por retención de Enterprise Customers y el Omniverse corporativo, peró jamás devolverá beneficios asimétricos masivos al accionista.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Marketing Mix -->
+    <section id="marketing" class="page">
+        <div class="container">
+            <h2>Marketing Mix Fundamental (4Ps)</h2>
+            <p>NVIDIA ha implementado en los últimos 20 años un plan mercadológico que huye del marketing ruidoso de marca consumidora B2C y cimenta su aura corporativa sobre la adoración en las comunidades nicho técnicas.</p>
+            
+            <div class="mix-grid">
+                <div class="mix-card">
+                    <div class="mix-icon">📦</div>
+                    <h4>Product</h4>
+                    <p>De simples tarjetas de aceleración 3D, a clústeres inmensos de Supercomputadoras integradas, switches Mellanox/Infiniband, arquitecturas Networking en racks y su ineludible plataforma Software paralela abierta pero bloqueadora (C/C++ CUDA).</p>
+                </div>
+                <div class="mix-card">
+                    <div class="mix-icon">💰</div>
+                    <h4>Price</h4>
+                    <p>Fijación absolutista por 'Valor' (*Value-based pricing*), no por el coste del material/die ni siquiera de fabricación, extrayendo enormes fortunas marginales por la premisa de "es el hardware que el mercado exige usar si quieres competir inteligentemente".</p>
+                </div>
+                <div class="mix-card">
+                    <div class="mix-icon">🏢</div>
+                    <h4>Place / Distribución</h4>
+                    <p>B2B y Venta Consultiva e Integrada profunda con gigantes como Dell, Lenovo, HPE, Amazon (AWS), Oracle, Google o Microsoft que montan y despliegan masivamente clústeres cerrados. Retail y mayoristas puros únicamente para las gamas de entusiastas Gaming/PC.</p>
+                </div>
+                <div class="mix-card">
+                    <div class="mix-icon">📢</div>
+                    <h4>Promotion</h4>
+                    <p>Creación de la Conferencia GTC (*GPU Technology Conference*). Evento multitudinario global estilo *"misa tech"* análogo a la WWDC de Apple, enfocado al evangelismo del desarrollador. Posicionar sistemáticamente a Jensen Huang como "el visionario tecnológico de la década" luciendo su mítica chaqueta de cuero negra.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Metodología y Conclusión -->
+    <section class="page" style="border:none;">
+        <div class="container">
+            <h2 style="font-size: 1.5rem; margin-bottom: 5px;">Metodología del Dossier</h2>
+            <p style="font-size: 0.95rem; margin-bottom: 30px;">Análisis estratégico e híbrido apoyado en Modelos de Inteligencia Artificial (ChatGPT/NotebookLM/Google Antigravity) para agilizar el tamizado y destilación formal de reportes financieros como inputs. Se contrastó y depuró manualmente bajo principios de auditoría de consultoría ejecutiva para evitar alucinaciones métricas.</p>
+            
+            <div class="conclusion-box">
+                <h2>Conclusión Estratégica Integral</h2>
+                <ul class="conclusion-points" style="font-size: 0.95rem;">
+                    <li><strong>Monopolio Tecnológico Defacto a Medio Plazo:</strong> NVIDIA atraviesa ese dulce, pero raro valle corporativo histórico donde la tecnología propia es tan superior (acoplado a *CUDA*) que forja estándares globales obligados. Competidores directos como AMD operan desde gran distancia para acaparar los desechos y sobrantes tras la incapacidad de la cadena de suministro en saciar la devoradora demanda general de Data Center en IA Generativa.</li>
+                    <li><strong>Dependencia Hiperconcentrada Crítica:</strong> Aunque NVIDIA es un titan, camina en la cuerda floja. No ensambla, no empaqueta final, ni graba obleas. La dependencia vitalicia a TSMC (Taiwán Semiconductor) deja al futuro de la inteligencia artificial supeditado al capricho o fatalidad geopolítica del Mar de China Meridional o eventos en el seno de la administración nacional Americana y sus embargos al gobierno chino.</li>
+                    <li><strong>Un Futuro Apalancado a la Monetización del Cloud (Riesgo Retorno):</strong> Su altísima valoración asume tácitamente en precio bursátil no un futuro estacional maravilloso de ventas, sino una disrupción total y secular duradera de la economía humana por Inteligencia Artificial y la consiguiente digitalización corporativa permanente bajo las redes neuronales a base tecnológica.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCRIPTS para Chart.js -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            Chart.defaults.color = "#555";
+            const greenNvidia = "#76B900";
+            
+            // COMBO Chart: Ingresos vs Beneficios
+            const ctxCombo = document.getElementById('comboChart').getContext('2d');
+            new Chart(ctxCombo, {
+                type: 'bar',
+                data: {
+                    labels: ['FY22', 'FY23', 'FY24', 'FY25'],
+                    datasets: [
+                        {
+                            type: 'line',
+                            label: 'Beneficio Neto ($B)',
+                            data: [9.7, 4.3, 29.7, 72.9],
+                            borderColor: '#1e293b',
+                            backgroundColor: '#1e293b',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            pointRadius: 6,
+                            yAxisID: 'y1',
+                        },
+                        {
+                            type: 'bar',
+                            label: 'Ingresos Brutos ($B)',
+                            data: [26.9, 26.9, 60.9, 130.5],
+                            backgroundColor: [
+                                '#E2E8F0',
+                                '#E2E8F0',
+                                '#A5D15E',
+                                greenNvidia
+                            ],
+                            borderRadius: 6,
+                            borderWidth: 0,
+                            yAxisID: 'y'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    scales: {
+                        y: { 
+                            beginAtZero: true, 
+                            position: 'left',
+                            grid: { color: '#F1F5F9' },
+                            title: { display: true, text: 'Ingresos ($B)' }
+                        },
+                        y1: { 
+                            beginAtZero: true, 
+                            position: 'right', 
+                            grid: { drawOnChartArea: false },
+                            title: { display: true, text: 'Net Profit ($B)' }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // OpEx Doughnut / Polar
+            const ctxOpex = document.getElementById('opexChart').getContext('2d');
+            new Chart(ctxOpex, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Dpto. R&D (Hardware/Software)', 'Ventas, Administrativos (SG&A)', 'Otros Gastos (Opex no core)'],
+                    datasets: [{
+                        data: [75, 20, 5],
+                        backgroundColor: [
+                            greenNvidia,
+                            '#475569',
+                            '#CBD5E1'
+                        ],
+                        borderWidth: 1,
+                        borderColor: '#ffffff',
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '65%',
+                    plugins: { 
+                        legend: { position: 'right', labels: { boxWidth: 12 } }
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>

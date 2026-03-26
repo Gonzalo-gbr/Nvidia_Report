@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>NVIDIA — Infografía</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:   #0d0d14;
+  --s1:   #14141e;
+  --s2:   #1a1a26;
+  --s3:   #222232;
+  --ln:   #2a2a3c;
+  --acc:  #76b900;
+  --w:    #ededf5;
+  --m:    #8888aa;
+  --d:    #50506a;
+  --gold: #e09a14;
+  --blue: #3a80c8;
+}
+body {
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--w);
+  width: 1160px;
+  margin: 0 auto;
+  padding-bottom: 60px;
+}
+
+/* ── HEADER ── editorial style ── */
+.hdr {
+  padding: 40px 48px 36px;
+  position: relative;
+  border-bottom: 1px solid var(--ln);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.hdr-accent-line {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--acc);
+}
+.hdr-left { max-width: 620px; }
+.hdr-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--acc);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.hdr-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 86px;
+  font-weight: 800;
+  line-height: .92;
+  color: var(--w);
+  letter-spacing: -2px;
+}
+.hdr-title .green { color: var(--acc); }
+.hdr-sub {
+  font-size: 13px;
+  color: var(--m);
+  margin-top: 12px;
+  font-weight: 300;
+  line-height: 1.5;
+  max-width: 480px;
+}
+.hdr-right {
+  text-align: right;
+  padding-bottom: 4px;
+}
+.hdr-ticker {
+  font-family: 'Syne', sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--w);
+  letter-spacing: 1px;
+}
+.hdr-exch {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--m);
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+.hdr-cap {
+  font-size: 13px;
+  color: var(--m);
+  margin-top: 6px;
+}
+.hdr-cap strong { color: var(--w); font-size: 18px; }
+
+/* ── KPI STRIP ── large numbers, no boxes ── */
+.kpi-strip {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--ln);
+  background: var(--s1);
+}
+.kpi {
+  flex: 1;
+  padding: 20px 24px 18px;
+  border-right: 1px solid var(--ln);
+  position: relative;
+}
+.kpi:last-child { border-right: none; }
+.kpi-v {
+  font-family: 'Syne', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--w);
+  line-height: 1;
+}
+.kpi-l {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--m);
+  margin-top: 5px;
+}
+.kpi-d { font-size: 11px; color: var(--acc); margin-top: 2px; font-weight: 500; }
+.kpi::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--ln);
+}
+.kpi:first-child::before { background: var(--acc); }
+
+/* ── WRAPPER ── */
+.body { padding: 0 48px; }
+
+/* ── SECTION LABEL ── */
+.slabel {
+  font-family: 'DM Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--acc);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.slabel::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--ln);
+}
+
+/* ── ASYMMETRIC ROWS ── */
+.row { display: flex; gap: 20px; margin-top: 28px; align-items: flex-start; }
+.col { display: flex; flex-direction: column; gap: 16px; }
+
+/* ── PANEL ── soft cards ── */
+.panel {
+  background: var(--s1);
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.panel-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--m);
+  padding: 11px 16px 9px;
+  border-bottom: 1px solid var(--ln);
+}
+.panel-body { padding: 16px; }
+.panel-body.tight { padding: 12px 16px; }
+
+/* ── ID TABLE ── */
+.idt { width: 100%; border-collapse: collapse; }
+.idt tr { border-bottom: 1px solid rgba(255,255,255,.04); }
+.idt tr:last-child { border-bottom: none; }
+.idt td { padding: 5.5px 0; font-size: 11.5px; }
+.idt .ik { color: var(--m); font-weight: 300; width: 46%; }
+.idt .iv { color: var(--w); font-weight: 500; text-align: right; }
+
+/* ── ORG ── */
+.org { display: flex; flex-direction: column; align-items: center; }
+.oceo {
+  background: var(--s2);
+  border: 1px solid var(--ln);
+  border-top: 2px solid var(--acc);
+  border-radius: 6px;
+  padding: 10px 32px;
+  text-align: center;
+}
+.oceo-r { font-size: 8.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--m); }
+.oceo-n { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--w); margin-top: 2px; }
+.ovl { width: 1px; height: 14px; background: var(--ln); }
+.ohl { height: 1px; background: var(--ln); width: 100%; }
+.okids { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; width: 100%; }
+.okid { display: flex; flex-direction: column; align-items: center; }
+.okidl { width: 1px; height: 12px; background: var(--ln); }
+.okidbox { background: var(--s2); border: 1px solid var(--ln); border-radius: 5px; padding: 7px 6px; text-align: center; width: 100%; }
+.okn { font-size: 11.5px; font-weight: 500; color: var(--w); }
+.okr { font-size: 9px; color: var(--m); margin-top: 1px; }
+
+/* ── CHART WRAP ── */
+.cw { position: relative; width: 100%; }
+
+/* ── FLOW ── organic arrows ── */
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--s2);
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.fn {
+  flex: 1;
+  background: var(--s1);
+  border: 1px solid var(--ln);
+  border-radius: 6px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.fn.active { background: var(--s3); border-color: var(--acc); }
+.fn-l { font-size: 8.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--m); margin-bottom: 4px; }
+.fn-v { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; color: var(--w); }
+.fn-s { font-size: 9px; color: var(--m); margin-top: 2px; }
+.farr { color: var(--d); font-size: 18px; flex-shrink: 0; }
+
+/* ── JIT 5 ── */
+.jit5 { display: flex; gap: 8px; }
+.jc {
+  flex: 1;
+  background: var(--s2);
+  border: 1px solid var(--ln);
+  border-radius: 8px;
+  padding: 14px 8px 12px;
+  text-align: center;
+}
+.jn { font-family: 'Syne', sans-serif; font-size: 38px; font-weight: 800; color: var(--w); line-height: 1; }
+.jt { font-size: 11.5px; font-weight: 500; color: var(--m); margin: 6px 0 4px; }
+.jd { font-size: 9.5px; color: var(--d); line-height: 1.4; }
+
+/* ── MKT PHASES ── */
+.phases { display: flex; gap: 0; border: 1px solid var(--ln); border-radius: 8px; overflow: hidden; }
+.ph { flex: 1; padding: 16px 14px; border-right: 1px solid var(--ln); background: var(--s1); }
+.ph:last-child { border-right: none; background: var(--s2); }
+.ph-badge {
+  display: inline-block;
+  background: var(--acc);
+  color: #111;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+  font-family: 'DM Mono', monospace;
+  text-transform: uppercase;
+}
+.ph-n { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: var(--ln); line-height: 1; margin-bottom: 6px; }
+.ph:last-child .ph-n { color: var(--w); }
+.ph-t { font-size: 11.5px; font-weight: 500; color: var(--m); margin-bottom: 5px; }
+.ph:last-child .ph-t { color: var(--w); }
+.ph-d { font-size: 10.5px; color: var(--d); line-height: 1.45; font-weight: 300; }
+.ph:last-child .ph-d { color: var(--m); }
+
+/* ── 4P ── */
+.pfour { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; border: 1px solid var(--ln); border-radius: 8px; overflow: hidden; }
+.pc { background: var(--s1); border-right: 1px solid var(--ln); }
+.pc:last-child { border-right: none; }
+.ph4 { padding: 12px 13px 10px; background: var(--s2); border-bottom: 1px solid var(--ln); display: flex; align-items: center; gap: 10px; }
+.pl { font-family: 'Syne', sans-serif; font-size: 34px; font-weight: 800; color: var(--s3); line-height: 1; flex-shrink: 0; }
+.ptt { font-size: 12.5px; font-weight: 500; color: var(--w); }
+.psb { font-size: 9px; color: var(--m); margin-top: 1px; font-family: 'DM Mono', monospace; letter-spacing: 1px; }
+.pb { padding: 12px 13px; }
+.ptag { display: inline-block; background: var(--s3); border-radius: 20px; padding: 2px 9px; font-size: 9.5px; color: var(--m); margin-bottom: 7px; }
+.ptext { font-size: 11px; color: var(--m); line-height: 1.55; font-weight: 300; }
+
+/* ── SEG BARS ── */
+.segr { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.segr:last-child { margin-bottom: 0; }
+.sn { font-size: 11.5px; font-weight: 500; color: var(--w); width: 110px; flex-shrink: 0; }
+.st { flex: 1; background: var(--s3); height: 8px; border-radius: 4px; overflow: hidden; }
+.sf { height: 8px; background: var(--acc); border-radius: 4px; }
+.sp { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--w); width: 38px; text-align: right; flex-shrink: 0; }
+
+/* ── BCG ── */
+.bcg { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; }
+.bcgc { background: var(--s2); border: 1px solid var(--ln); border-radius: 8px; padding: 13px; }
+.bcgc.s { border-top: 3px solid #7ec840; }
+.bcgc.q { border-top: 3px solid var(--gold); }
+.bcgc.v { border-top: 3px solid var(--blue); }
+.bcgc.p { border-top: 3px solid var(--d); }
+.bic { font-size: 20px; margin-bottom: 5px; }
+.btg { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--m); margin-bottom: 3px; font-family: 'DM Mono', monospace; }
+.bpr { font-size: 12.5px; font-weight: 500; color: var(--w); margin-bottom: 3px; }
+.bds { font-size: 10.5px; color: var(--m); line-height: 1.4; font-weight: 300; }
+
+/* ── FIN CARDS ── */
+.finc { background: var(--s2); border: 1px solid var(--ln); border-radius: 8px; padding: 14px; }
+.finct { font-size: 10.5px; font-weight: 500; color: var(--w); border-bottom: 1px solid var(--ln); padding-bottom: 7px; margin-bottom: 8px; }
+.fincd { font-size: 11px; color: var(--m); line-height: 1.55; font-weight: 300; }
+
+/* ── PULL QUOTE ── editorial touch ── */
+.pullquote {
+  border-left: 3px solid var(--acc);
+  padding: 4px 14px;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--m);
+  font-weight: 300;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+/* ── NVDA BAR ── */
+.nvbar {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--s2); border: 1px solid var(--ln); border-radius: 8px;
+  padding: 12px 16px;
+}
+.nvbar-l { font-size: 11px; font-weight: 500; color: var(--w); flex-shrink: 0; }
+.nvbar-t { flex: 1; background: var(--s3); height: 12px; border-radius: 6px; overflow: hidden; }
+.nvbar-f { height: 12px; background: var(--acc); border-radius: 6px; }
+.nvbar-p { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; color: var(--w); flex-shrink: 0; }
+
+/* ── DIVIDER ── */
+.div { height: 1px; background: var(--ln); margin: 0 48px; }
+
+/* ── FOOTER ── */
+.foot {
+  margin: 32px 48px 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--ln);
+  display: flex;
+  justify-content: space-between;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--d);
+  letter-spacing: 1px;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<div class="hdr">
+  <div class="hdr-accent-line"></div>
+  <div class="hdr-left">
+    <div class="hdr-eyebrow">Infografía Empresarial · IEB · Intro a la Empresa II · ADE 2025-26</div>
+    <div class="hdr-title">NVI<span class="green">DIA</span></div>
+    <div class="hdr-sub">Líder mundial en GPUs e infraestructura de inteligencia artificial. Fundada en 1993 por Jensen Huang, Chris Malachowsky y Curtis Priem. Modelo fabless: diseña y comercializa, pero no fabrica.</div>
+  </div>
+  <div class="hdr-right">
+    <div class="hdr-ticker">NVDA</div>
+    <div class="hdr-exch">NASDAQ · S&P 500 · Nasdaq-100</div>
+    <div class="hdr-cap">Capitalización <strong>~$4T</strong></div>
+  </div>
+</div>
+
+<!-- ═══ KPI STRIP ═══ -->
+<div class="kpi-strip">
+  <div class="kpi"><div class="kpi-v">$130.5B</div><div class="kpi-l">Ingresos FY2025</div><div class="kpi-d">↑ +114% vs FY24</div></div>
+  <div class="kpi"><div class="kpi-v">$72.9B</div><div class="kpi-l">Beneficio Neto</div><div class="kpi-d">Margen ~55%</div></div>
+  <div class="kpi"><div class="kpi-v">~74%</div><div class="kpi-l">Margen Bruto</div><div class="kpi-d">Poder de precio</div></div>
+  <div class="kpi"><div class="kpi-v">~91%</div><div class="kpi-l">ROE</div><div class="kpi-d">ROA ~65%</div></div>
+  <div class="kpi"><div class="kpi-v">~36K</div><div class="kpi-l">Empleados</div><div class="kpi-d">+70 países</div></div>
+  <div class="kpi"><div class="kpi-v">~85%</div><div class="kpi-l">Cuota GPU IA</div><div class="kpi-d">Estándar del sector</div></div>
+</div>
+
+<div class="div" style="margin:0;"></div>
+
+<div class="body">
+
+<!-- ═══ EMPRESA ═══ -->
+<div class="row">
+  <div class="col" style="width:340px; flex-shrink:0;">
+    <div class="slabel">La empresa</div>
+    <div class="panel">
+      <div class="panel-title">Identificación</div>
+      <div class="panel-body tight">
+        <table class="idt">
+          <tr><td class="ik">Nombre legal</td><td class="iv">NVIDIA Corporation</td></tr>
+          <tr><td class="ik">Sector</td><td class="iv">Tecnología · Semiconductores</td></tr>
+          <tr><td class="ik">Fundación</td><td class="iv">5 abril 1993</td></tr>
+          <tr><td class="ik">Fundadores</td><td class="iv">Huang · Malachowsky · Priem</td></tr>
+          <tr><td class="ik">Sede</td><td class="iv">Santa Clara, California</td></tr>
+          <tr><td class="ik">Índices</td><td class="iv">Nasdaq-100 · S&P 500</td></tr>
+          <tr><td class="ik">Empleados</td><td class="iv">~36.000 (+70 países)</td></tr>
+          <tr><td class="ik">Deuda / PN</td><td class="iv">~12%</td></tr>
+          <tr><td class="ik">Gasto I+D</td><td class="iv">~$12.914M (FY25)</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Organigrama Ejecutivo</div>
+      <div class="panel-body tight">
+        <div class="org">
+          <div class="oceo"><div class="oceo-r">CEO &amp; Co-Fundador</div><div class="oceo-n">Jensen Huang</div></div>
+          <div class="ovl"></div><div class="ohl"></div>
+          <div class="okids">
+            <div class="okid"><div class="okidl"></div><div class="okidbox"><div class="okn">C. Kress</div><div class="okr">CFO</div></div></div>
+            <div class="okid"><div class="okidl"></div><div class="okidbox"><div class="okn">D. Shoquist</div><div class="okr">Ops</div></div></div>
+            <div class="okid"><div class="okidl"></div><div class="okidbox"><div class="okn">Jay Puri</div><div class="okr">WW Ops</div></div></div>
+            <div class="okid"><div class="okidl"></div><div class="okidbox"><div class="okn">T. Teter</div><div class="okr">Counsel</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col" style="flex:1;">
+    <div class="slabel">Evolución financiera · FY2021 – FY2025</div>
+    <div class="panel" style="flex:1;">
+      <div class="panel-title">Ingresos vs Beneficio Neto (Miles de Millones USD)</div>
+      <div class="panel-body">
+        <div class="cw" style="height:185px;"><canvas id="c1"></canvas></div>
+      </div>
+    </div>
+    <div style="display:flex; gap:16px;">
+      <div class="panel" style="flex:1;">
+        <div class="panel-title">Margen Bruto (%)</div>
+        <div class="panel-body">
+          <div class="cw" style="height:140px;"><canvas id="c2"></canvas></div>
+        </div>
+      </div>
+      <div class="panel" style="flex:1;">
+        <div class="panel-title">Capitalización de Mercado ($T)</div>
+        <div class="panel-body">
+          <div class="cw" style="height:140px;"><canvas id="c3"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CONTABILIDAD ═══ -->
+<div class="row">
+  <div style="flex:1;">
+    <div class="slabel">Contabilidad · "El balance es la foto, la P&G es la película"</div>
+    <div class="panel">
+      <div class="panel-title">Balance — Activo · Pasivo · Patrimonio Neto (M USD)</div>
+      <div class="panel-body">
+        <div class="cw" style="height:160px;"><canvas id="c4"></canvas></div>
+      </div>
+    </div>
+  </div>
+  <div style="width:260px; flex-shrink:0; display:flex; flex-direction:column; gap:10px;">
+    <div style="margin-top:32px;"></div>
+    <div class="finc"><div class="finct">ROE</div><div style="font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--w);line-height:1;">~91%</div><div class="fincd" style="margin-top:5px;">Muy por encima del sector. Alta rentabilidad para el accionista.</div></div>
+    <div class="finc"><div class="finct">ROA</div><div style="font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--w);line-height:1;">~65%</div><div class="fincd" style="margin-top:5px;">Eficiencia en uso de activos. Modelo asset-light fabless.</div></div>
+    <div class="finc"><div class="finct">Recompra acciones FY25</div><div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--w);line-height:1;">~$33B</div><div class="fincd" style="margin-top:5px;">Retorno directo al accionista. Señal de confianza en el negocio.</div></div>
+  </div>
+</div>
+
+<!-- ═══ PRODUCCIÓN ═══ -->
+<div style="margin-top:32px;">
+  <div class="slabel">"Producción es orquestar una red"</div>
+
+  <div class="pullquote">Modelo fabless: NVIDIA diseña, TSMC (Taiwán) fabrica. Dependencia crítica de litografía EUV — el cuello de botella del sistema global.</div>
+
+  <div class="flow" style="margin-bottom:16px;">
+    <div class="fn"><div class="fn-l">Diseño &amp; I+D</div><div class="fn-v">NVIDIA HQ</div><div class="fn-s">Santa Clara</div></div>
+    <div class="farr">›</div>
+    <div class="fn"><div class="fn-l">⚠ Cuello botella</div><div class="fn-v">TSMC · EUV</div><div class="fn-s">Taiwán · litografía</div></div>
+    <div class="farr">›</div>
+    <div class="fn"><div class="fn-l">Packaging HBM</div><div class="fn-v">CoWoS 3D</div><div class="fn-s">Alta densidad</div></div>
+    <div class="farr">›</div>
+    <div class="fn"><div class="fn-l">QA · Cero defectos</div><div class="fn-v">Validación total</div><div class="fn-s">Control exhaustivo</div></div>
+    <div class="farr">›</div>
+    <div class="fn active"><div class="fn-l">Sistema Pull ·</div><div class="fn-v">Hiperescalador</div><div class="fn-s">AWS · Azure · GCP</div></div>
+  </div>
+
+  <div class="row" style="margin-top:0; align-items:stretch;">
+    <div class="panel" style="flex:1.2;">
+      <div class="panel-title">Proceso · Distribución en Planta · Fabless vs Integrado</div>
+      <div class="panel-body">
+        <div class="cw" style="height:190px;"><canvas id="c5"></canvas></div>
+      </div>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column; gap:0;">
+      <div class="panel" style="flex:1;">
+        <div class="panel-title">Just In Time · Los 5 Ceros</div>
+        <div class="panel-body">
+          <div class="jit5">
+            <div class="jc"><div class="jn">0</div><div class="jt">Defectos</div><div class="jd">Validación total. Un fallo paraliza servidores críticos.</div></div>
+            <div class="jc"><div class="jn">0</div><div class="jt">Averías</div><div class="jd">Mantenimiento preventivo en TSMC.</div></div>
+            <div class="jc"><div class="jn">0</div><div class="jt">Stock</div><div class="jd">GPUs solo bajo pedido firme.</div></div>
+            <div class="jc"><div class="jn">0</div><div class="jt">Plazos</div><div class="jd">Ciclo fab ~3-4 meses exacto.</div></div>
+            <div class="jc"><div class="jn">0</div><div class="jt">Papel</div><div class="jd">Kanban digital NVIDIA↔TSMC.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MARKETING ═══ -->
+<div style="margin-top:32px;">
+  <div class="slabel">"Diseñar un sistema que hace probable la compra"</div>
+
+  <div class="phases" style="margin-bottom:16px;">
+    <div class="ph"><div class="ph-n">01</div><div class="ph-t">Orientación Producción</div><div class="ph-d">GPUs gaming al menor coste posible.</div></div>
+    <div class="ph"><div class="ph-n">02</div><div class="ph-t">Orientación Producto</div><div class="ph-d">Superioridad técnica frente a AMD.</div></div>
+    <div class="ph"><div class="ph-n">03</div><div class="ph-t">Orientación Venta</div><div class="ph-d">Canal OEM, retail y ventas directas enterprise.</div></div>
+    <div class="ph"><div class="ph-badge">NVIDIA HOY</div><div class="ph-n">04</div><div class="ph-t">Enfoque Marketing</div><div class="ph-d">Identifica necesidades antes de diseñar. Lock-in CUDA.</div></div>
+  </div>
+
+  <div class="row" style="margin-top:0;">
+
+    <div class="col" style="flex:1.1;">
+      <div class="panel">
+        <div class="panel-title">Segmentación · Ingresos por Segmento FY2025</div>
+        <div class="panel-body">
+          <div style="display:flex; gap:16px; align-items:center;">
+            <div class="cw" style="height:160px;width:160px;flex-shrink:0;"><canvas id="c6"></canvas></div>
+            <div style="flex:1;">
+              <div class="segr"><div class="sn">Data Center</div><div class="st"><div class="sf" style="width:87%"></div></div><div class="sp">87%</div></div>
+              <div style="font-size:9.5px;color:var(--d);margin:-6px 0 10px 118px;">AWS · Azure · GCP · OpenAI · Meta</div>
+              <div class="segr"><div class="sn">Gaming</div><div class="st"><div class="sf" style="width:9%"></div></div><div class="sp">9%</div></div>
+              <div style="font-size:9.5px;color:var(--d);margin:-6px 0 10px 118px;">GeForce RTX · +200M usuarios</div>
+              <div class="segr"><div class="sn">Profesional</div><div class="st"><div class="sf" style="width:2%"></div></div><div class="sp">2%</div></div>
+              <div style="font-size:9.5px;color:var(--d);margin:-6px 0 10px 118px;">CAD · Animación · Simulación</div>
+              <div class="segr"><div class="sn">Automoción</div><div class="st"><div class="sf" style="width:1%"></div></div><div class="sp">1%</div></div>
+              <div style="font-size:9.5px;color:var(--d);margin:-6px 0 0 118px;">DRIVE Thor · Vehículos autónomos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col" style="flex:1.2;">
+      <div class="panel" style="flex:1;">
+        <div class="panel-title">Marketing Mix · Las 4P</div>
+        <div class="panel-body" style="padding:0;">
+          <div class="pfour">
+            <div class="pc"><div class="ph4"><div class="pl">P</div><div><div class="ptt">Producto</div><div class="psub">Portfolio</div></div></div><div class="pb"><div class="ptag">Bien duradero</div><div class="ptext">GPUs gaming → IA empresarial. CUDA: ecosistema irreplicable de 18 años.</div></div></div>
+            <div class="pc"><div class="ph4"><div class="pl">P</div><div><div class="ptt">Precio</div><div class="psub">Estrategia</div></div></div><div class="pb"><div class="ptag">Desnatado</div><div class="ptext">H100 ~$25-30K/u. Margen bruto ~74%. Precio de prestigio.</div></div></div>
+            <div class="pc"><div class="ph4"><div class="pl">P</div><div><div class="ptt">Distribución</div><div class="psub">Canal</div></div></div><div class="pb"><div class="ptag">Selectiva</div><div class="ptext">Directo a hiperescaladores. OEM para gaming (Asus, MSI).</div></div></div>
+            <div class="pc"><div class="ph4"><div class="pl">P</div><div><div class="ptt">Comunicación</div><div class="psub">Promoción</div></div></div><div class="pb"><div class="ptag">Evento propio</div><div class="ptext">GTC Conference. Jensen Huang keynotes. Estrategia Red Bull.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ COMPETIDORES + BCG ═══ -->
+<div style="margin-top:32px;">
+  <div class="slabel">Competidores · Matriz BCG · Canal</div>
+
+  <div class="row" style="margin-top:0;">
+
+    <div class="col" style="flex:1.3;">
+
+      <div class="panel">
+        <div class="panel-title">Cuota de Mercado GPU para IA</div>
+        <div class="panel-body">
+          <div class="cw" style="height:150px;"><canvas id="c7"></canvas></div>
+        </div>
+      </div>
+
+      <div class="flow" style="margin-top:0;">
+        <div class="fn"><div class="fn-l">Diseño</div><div class="fn-v">NVIDIA HQ</div></div>
+        <div class="farr">›</div>
+        <div class="fn"><div class="fn-l">Fab.</div><div class="fn-v">TSMC</div></div>
+        <div class="farr">›</div>
+        <div class="fn"><div class="fn-l">B2B Directo</div><div class="fn-v">Hiperescaladores</div></div>
+        <div class="farr">›</div>
+        <div class="fn"><div class="fn-l">OEM</div><div class="fn-v">Asus · MSI · Dell</div></div>
+        <div class="farr">›</div>
+        <div class="fn active"><div class="fn-l">Cliente</div><div class="fn-v">Empresa / Gamer</div></div>
+      </div>
+
+      <div class="nvbar">
+        <div class="nvbar-l">Cuota GPU IA · NVIDIA</div>
+        <div class="nvbar-t"><div class="nvbar-f" style="width:85%"></div></div>
+        <div class="nvbar-p">~85%</div>
+      </div>
+
+    </div>
+
+    <div class="col" style="flex:1;">
+      <div class="panel" style="flex:1;">
+        <div class="panel-title">Matriz BCG · Portfolio NVIDIA</div>
+        <div class="panel-body">
+          <div class="bcg">
+            <div class="bcgc s"><div class="bic">⭐</div><div class="btg">Estrella</div><div class="bpr">Data Center / IA</div><div class="bds">~87% ingresos. Mercado en explosión. Invertir.</div></div>
+            <div class="bcgc q"><div class="bic">❓</div><div class="btg">Niño travieso</div><div class="bpr">Automoción</div><div class="bds">DRIVE Thor. Mercado creciente, cuota en desarrollo.</div></div>
+            <div class="bcgc v"><div class="bic">🐄</div><div class="btg">Vaca lechera</div><div class="bpr">Gaming</div><div class="bds">GeForce RTX. Genera caja para financiar IA.</div></div>
+            <div class="bcgc p"><div class="bic">🐶</div><div class="btg">Perro</div><div class="bpr">Workstation legacy</div><div class="bds">Quadro clásico. Migrado a RTX Pro. Eliminar.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ INSTRUMENTOS FINANCIEROS ═══ -->
+<div style="margin-top:32px;">
+  <div class="slabel">Instrumentos Financieros · Financiación</div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
+    <div class="finc"><div class="finct">Acciones · NVDA</div><div class="fincd">Cotiza NASDAQ desde 1999. Cap. ~$4T. Dividendos bajos: reinvierte en I+D. ROE ~91%. Activo para el inversor, recurso propio para la empresa.</div></div>
+    <div class="finc"><div class="finct">Bonos Corporativos</div><div class="fincd">Deuda a largo plazo para CAPEX y adquisiciones. D/PN ~12%: muy controlado. Pasivos $32B vs activos $111B. Bajo apalancamiento.</div></div>
+    <div class="finc"><div class="finct">Recompra Acciones</div><div class="fincd">~$33B recomprados FY25. Retorno directo al accionista cuando no se necesita retener caja. Aumenta BPA. Señal de confianza.</div></div>
+    <div class="finc"><div class="finct">Balance y P&G</div><div class="fincd">Activos $111.6B (GPUs, IP, caja ~$34B). Pasivos $32.3B. PN ~$79B. P&G: ingresos $130.5B, BN $72.9B FY25.</div></div>
+  </div>
+</div>
+
+</div><!-- /body -->
+
+<div class="div"></div>
+<div class="foot">
+  <span>NVIDIA CORPORATION · INTRO A LA EMPRESA II · ADE · IEB · DATOS FY2021–FY2025</span>
+  <span>FUENTES: SEC FILINGS · ANNUAL REPORT 2025 · NASDAQ</span>
+</div>
+
+<script>
+const dark = (id, type, data, opts={}) => new Chart(document.getElementById(id), {
+  type, data,
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, ...opts.plugins},
+    ...opts
+  }
+});
+
+// C1: Ingresos + BN
+dark('c1','bar',{
+  labels:['FY21','FY22','FY23','FY24','FY25'],
+  datasets:[
+    {label:'Ingresos',data:[16.7,26.9,27.0,60.9,130.5],backgroundColor:'rgba(74,100,32,.8)',borderRadius:4,borderSkipped:false},
+    {label:'Benef. Neto',data:[4.3,9.8,4.4,29.8,72.9],backgroundColor:'rgba(118,185,0,.85)',borderRadius:4,borderSkipped:false}
+  ]
+},{
+  plugins:{legend:{display:true,position:'bottom',labels:{color:'#8888aa',font:{size:10},boxWidth:10,padding:10}}},
+  scales:{
+    x:{ticks:{color:'#606078',font:{size:10}},grid:{color:'rgba(255,255,255,.04)'}},
+    y:{ticks:{color:'#606078',font:{size:10},callback:v=>'$'+v+'B'},grid:{color:'rgba(255,255,255,.04)'}}
+  }
+});
+
+// C2: Margen bruto
+dark('c2','line',{
+  labels:['FY21','FY22','FY23','FY24','FY25'],
+  datasets:[{
+    data:[64.9,61.3,56.9,72.7,74.6],
+    borderColor:'#76b900',backgroundColor:'rgba(118,185,0,.1)',
+    tension:.45,fill:true,pointBackgroundColor:'#76b900',pointRadius:5,borderWidth:2
+  }]
+},{
+  scales:{
+    x:{ticks:{color:'#606078',font:{size:10}},grid:{color:'rgba(255,255,255,.04)'}},
+    y:{ticks:{color:'#606078',font:{size:10},callback:v=>v+'%'},grid:{color:'rgba(255,255,255,.04)'},min:50,max:80}
+  }
+});
+
+// C3: Cap mercado
+dark('c3','bar',{
+  labels:['FY21','FY22','FY23','FY24','FY25'],
+  datasets:[{
+    data:[0.55,0.36,1.2,3.0,4.0],
+    backgroundColor:['rgba(59,130,196,.4)','rgba(59,130,196,.4)','rgba(59,130,196,.6)','rgba(59,130,196,.8)','rgba(59,130,196,1)'],
+    borderRadius:4,borderSkipped:false
+  }]
+},{
+  scales:{
+    x:{ticks:{color:'#606078',font:{size:10}},grid:{color:'rgba(255,255,255,.04)'}},
+    y:{ticks:{color:'#606078',font:{size:10},callback:v=>'$'+v+'T'},grid:{color:'rgba(255,255,255,.04)'}}
+  }
+});
+
+// C4: Balance
+dark('c4','bar',{
+  labels:['FY22','FY23','FY24','FY25'],
+  datasets:[
+    {label:'Activos',data:[44.2,41.2,65.7,111.6],backgroundColor:'rgba(50,80,30,.8)',borderRadius:3},
+    {label:'Pasivos',data:[17.6,19.1,22.8,32.3],backgroundColor:'rgba(74,74,110,.7)',borderRadius:3},
+    {label:'Pat. Neto',data:[26.6,22.1,42.9,79.3],backgroundColor:'rgba(118,185,0,.8)',borderRadius:3}
+  ]
+},{
+  plugins:{legend:{display:true,position:'bottom',labels:{color:'#8888aa',font:{size:10},boxWidth:10,padding:10}}},
+  scales:{
+    x:{ticks:{color:'#606078',font:{size:10}},grid:{color:'rgba(255,255,255,.04)'}},
+    y:{ticks:{color:'#606078',font:{size:10},callback:v=>'$'+v+'B'},grid:{color:'rgba(255,255,255,.04)'}}
+  }
+});
+
+// C5: Radar
+dark('c5','radar',{
+  labels:['Automatización','Escala','Eficiencia','Flexibilidad','Personalización','Control QA'],
+  datasets:[
+    {label:'NVIDIA fabless',data:[85,95,92,38,28,96],borderColor:'#76b900',backgroundColor:'rgba(118,185,0,.12)',pointBackgroundColor:'#76b900',borderWidth:2,pointRadius:4},
+    {label:'Fab. integrada',data:[75,80,84,62,72,80],borderColor:'#4a4a70',backgroundColor:'rgba(74,74,112,.1)',pointBackgroundColor:'#4a4a70',borderWidth:1.5,pointRadius:3}
+  ]
+},{
+  plugins:{legend:{display:true,position:'bottom',labels:{color:'#8888aa',font:{size:10},boxWidth:10,padding:10}}},
+  scales:{r:{ticks:{display:false},grid:{color:'rgba(255,255,255,.07)'},pointLabels:{color:'#8888aa',font:{size:10}},angleLines:{color:'rgba(255,255,255,.07)'},suggestedMin:0,suggestedMax:100}}
+});
+
+// C6: Doughnut
+dark('c6','doughnut',{
+  labels:['Data Center 87%','Gaming 9%','Profesional 2%','Auto 1%'],
+  datasets:[{
+    data:[87,9,2,2],
+    backgroundColor:['#76b900','#3b82c4','#d4940a','#6050a0'],
+    borderColor:'#14141e',borderWidth:3,hoverOffset:4
+  }]
+},{cutout:'65%'});
+
+// C7: Horizontal bar competidores
+dark('c7','bar',{
+  labels:['NVIDIA','AMD','Google TPU','Qualcomm/Apple','Intel Gaudi'],
+  datasets:[{
+    data:[85,12,6,5,4],
+    backgroundColor:['rgba(118,185,0,.85)','rgba(74,100,32,.6)','rgba(59,130,196,.6)','rgba(74,74,110,.6)','rgba(50,50,80,.6)'],
+    borderRadius:4,borderSkipped:false
+  }]
+},{
+  indexAxis:'y',
+  scales:{
+    x:{ticks:{color:'#606078',font:{size:10},callback:v=>v+'%'},grid:{color:'rgba(255,255,255,.04)'},max:100},
+    y:{ticks:{color:'#9090b8',font:{size:11}},grid:{display:false}}
+  }
+});
+</script>
+</body>
+</html>
